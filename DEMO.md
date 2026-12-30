@@ -1,7 +1,7 @@
 # Two-minute demo
 
-Record the browser at 1440 x 900. Have the page open at <http://127.0.0.1:8090/> before you
-start, on the first worked example. Speak plainly and keep to the beats; the judges do not
+Record the browser at 1440 x 900. Have the page open at <https://pensadorz.github.io/athos/>
+before you start, on the first worked example. Speak plainly and keep to the beats; the judges do not
 watch past two minutes.
 
 ## 0:00 - what it is (15 s)
@@ -35,15 +35,15 @@ Point at the two `A` badges in the Family column.
 
 ## 0:50 - the third source (20 s)
 
-Click **A third source with its own root**, then **Verify**.
+Click **A third source with its own root**, then **Verify this claim**.
 
 > "Same claim, one more source, but this one has its own root: the engineers' society sent
 > someone. Two independent families now reach 0.96, and the label is SUPPORTED."
 
 ## 1:10 - the other two labels (20 s)
 
-Click **A record that contradicts**, then **Verify**. Then **A claim the desk already
-audited**, then **Verify**.
+Click **A record that contradicts**, then **Verify this claim**. Then **A claim the desk already
+audited**, then **Verify this claim**.
 
 > "A primary record contradicts the first premise at 0.90, so the claim is REFUTED. And this
 > claim was audited before: the desk answers ON RECORD and cites the audit instead of redoing it."
@@ -53,8 +53,9 @@ audited**, then **Verify**.
 Scroll to **The four agents** and press **Run the four steps**.
 
 > "Four agents, one step each: a reader, a source auditor, a threshold analyst, a reporter.
-> Each one calls one action on this page. This is the same code the network runs in the chat,
-> with no model in the loop, so the label cannot drift from the evidence."
+> Each one calls one action on this page. Same code the network runs in the chat, no model in
+> the loop, so the label cannot drift from the evidence. Method 2, right below, is the cycle
+> underneath: four labels, one gate, one threshold."
 
 ## 1:50 - the agentic part (20 s)
 
@@ -72,7 +73,8 @@ claim, the label, the numbers, the destination and the exact call.
 ## 2:10 - composition, if you have the two minutes (optional)
 
 Start the second site (`cd peer && node ../serve_headers.mjs . --port 8094`), open
-<http://localhost:8094/> and ask the witness desk what the Athos desk makes of its case.
+<http://localhost:8094/>, or open <https://pensadorz.github.io/athos/peer/> on the published pair,
+and ask the witness desk what the Athos desk makes of its case.
 
 > "This is a second site on a second origin. Its network names ours by URL. It asks me before
 > it contacts anything, then fetches our published network, runs it here, and calls our read
