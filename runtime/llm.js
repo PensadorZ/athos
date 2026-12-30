@@ -42,6 +42,15 @@ function mockCollect(value, facts, depth = 0) {
     // Never re-read assistant text. A mock summary inside a tool result is the previous
     // turn coming back, and echoing it is what made the reply grow every turn. The prose
     // is dropped; only a JSON payload inside it is read, for its facts.
+    // A bounded read of any tool text: the four labels and the two kappa numbers are
+    // facts, and keeping only those cannot grow with the conversation.
+    const label = value.match(/\b(SUPPORTED|KNOWN|REFUTED|INSUFFICIENT_DATA)\b/);
+    if (label) facts.label ??= label[1];
+    const kappas = value.match(/kappa-dagger\s+([0-9.]+)\s+against\s+kappa-star\s+([0-9.]+)/i);
+    if (kappas) {
+      facts.kappaDagger ??= Number(kappas[1]);
+      facts.kappaStar ??= Number(kappas[2]);
+    }
     if (value.includes("(mock summary)")) {
       const at = value.indexOf("{");
       if (at === -1) return;
