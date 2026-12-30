@@ -21,8 +21,8 @@
 
 import { SiteActions } from "../site-actions.js";
 
-/** The origins allowed to call this bridge: the partner demo site, on two host names. */
-export const CALLER_ORIGINS = ["http://localhost:8094", "http://127.0.0.1:8094"];
+/** The origins allowed to call this bridge: the published pair on its own origin, and the partner demo site on two local host names. */
+export const CALLER_ORIGINS = ["https://pensadorz.github.io", "http://localhost:8094", "http://127.0.0.1:8094"];
 
 /** The site's definitions a partner may call. All five are reads. */
 const SHARED = [

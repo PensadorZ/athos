@@ -13,18 +13,18 @@
 <main class="wrap">
   <header class="head">
     <p class="mark">Peer Witness</p>
-    <p class="tagline">A second site, on its own origin, that calls the Athos desk</p>
+    <p class="tagline">A second site, in its own folder, that calls the Athos desk</p>
   </header>
 
   <p class="lede">
     This site publishes its own network, <code>witness_desk</code>, and one tool: the Athos desk at
-    <code id="partner">http://localhost:8093/attest_desk</code>. That is a different origin with a
-    different manifest and a different network file. When you ask, this page fetches those two
-    public files, runs Athos's network here in your browser, and asks Athos's own origin for the
+    <code id="partner">https://pensadorz.github.io/athos/attest_desk</code>. It is a separate site with its
+    own manifest and its own network file. When you ask, this page fetches those two
+    public files, runs Athos's network here in your browser, and asks Athos's own page for the
     actions it shares with this one.
   </p>
   <p class="note">
-    You are asked before anything is sent. Athos's actions run on Athos's origin, not here, and
+    You are asked before anything is sent. Athos's actions run on Athos's own page, not here, and
     this site can never publish a verdict or write to the desk's ledger: the write is not shared.
   </p>
 
@@ -41,8 +41,9 @@
 
   <footer class="foot">
     <p>
-      The desk itself is at <a href="http://localhost:8093/">http://localhost:8093/</a>. Nothing here
-      is deployed: both sites run on this machine, on two ports, which is what makes them two origins.
+      The desk itself is at <a href="../../">https://pensadorz.github.io/athos/</a>. Both sites are
+      published together: the desk at <code>/athos/</code> and this witness at <code>/athos/peer/</code>. The desk's
+      bridge accepts this page's address, and the same pair also runs locally on ports 8093 and 8094.
     </p>
   </footer>
 </main>

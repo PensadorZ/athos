@@ -10,6 +10,7 @@
     "version": 1,
     "module": "./peer-actions.js",
     "callerOrigins": [
+      "https://pensadorz.github.io",
       "http://localhost:8094",
       "http://127.0.0.1:8094"
     ]

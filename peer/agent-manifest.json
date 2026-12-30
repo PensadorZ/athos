@@ -5,7 +5,7 @@
       "name": "witness_desk",
       "front_man": "witness",
       "hocon": "./witness_desk.network.json",
-      "description": "A second, minimal site that composes. It asks the Athos desk, published on another origin, what it makes of the case on its page, and reports the answer here. Athos's network is fetched and run in this browser; only Athos's published files and its read actions cross the origin.",
+      "description": "A second, minimal site that composes. It asks the Athos desk, published next door, what it makes of the case on its page, and reports the answer here. Athos's network is fetched and run in this browser; only Athos's published files and its shared read actions are called.",
       "tags": [
         "agentified-website",
         "open-agentic-web",
@@ -23,13 +23,14 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
+    "https://pensadorz.github.io",
     "http://localhost:8093",
     "http://127.0.0.1:8093"
   ],
   "peer_policy": {
     "mode": "list",
     "deny_origins": [],
-    "note": "One partner origin, the Athos desk in the folder next door, served on 8093. The reference runtime reads partner origins from allowed_peers and asks the visitor before each contact. Add the published https origin here when the pair is deployed."
+    "note": "Two partner origins: the Athos desk published at https://pensadorz.github.io/athos/, and the local demo on 8093. The reference runtime reads partner origins from allowed_peers and asks the visitor before each contact."
   },
   "theme": {
     "primary": "#2b4a78"

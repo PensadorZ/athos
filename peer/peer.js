@@ -10,7 +10,7 @@
 const status = document.querySelector("#witness-status");
 const siteBase = new URL("./", import.meta.url).href;
 
-const GREETING = "I am the witness desk. I have one tool: the Athos desk on another origin. "
+const GREETING = "I am the witness desk. I have one tool: the Athos desk, published next door. "
   + "Ask me to find out what the desk makes of its case, and I will ask you before I contact it.";
 
 try {
@@ -21,7 +21,7 @@ try {
   });
   const scripted = Boolean(booted.engine.mockLLM);
   status.textContent = scripted
-    ? "The witness network is ready on the scripted model. Ask it about the desk; you will be asked before it contacts http://localhost:8093."
+    ? "The witness network is ready on the scripted model. Ask it about the desk; you will be asked before it contacts https://pensadorz.github.io/athos/."
     : "The witness network is ready and running on your model.";
   const first = document.querySelector("#ns-msgs .ns-msg.bot");
   if (first) first.textContent = GREETING;
