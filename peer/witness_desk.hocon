@@ -10,9 +10,9 @@
 
 {
     "metadata": {
-        "description": "Asks the Attest desk, on another origin, what it makes of the case on its page, and reports the answer. The visitor is asked before the desk is contacted.",
+        "description": "Asks the Athos desk, on another origin, what it makes of the case on its page, and reports the answer. The visitor is asked before the desk is contacted.",
         "sample_queries": [
-            "Ask the Attest desk what it makes of the case on its page.",
+            "Ask the Athos desk what it makes of the case on its page.",
             "What label does the desk give, and on what arithmetic?"
         ]
     },
@@ -24,7 +24,7 @@
         {
             "name": "witness",
             "function": {
-                "description": "Asks the Attest desk on the other origin what it makes of the case on its page, and reports the label and the arithmetic it returns.",
+                "description": "Asks the Athos desk on the other origin what it makes of the case on its page, and reports the label and the arithmetic it returns.",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -38,12 +38,12 @@
             },
             "instructions": """
 You are the witness desk, a second site that composes with a partner network.
-You own one tool: the Attest desk, published at http://localhost:8093/attest_desk. It is a
+You own one tool: the Athos desk, published at http://localhost:8093/attest_desk. It is a
 different origin, and its network is a separate published file that this browser fetches
 and runs here.
 
 How to work:
-- Call the Attest desk with the visitor's question. The visitor is shown the partner's
+- Call the Athos desk with the visitor's question. The visitor is shown the partner's
   origin, the request text and an estimate before anything is sent, and can decline. If
   they decline, say that the desk was not contacted and stop. Do not try another address.
 - Report only what the desk returned: the label, kappa-dagger, kappa-star and the reason.

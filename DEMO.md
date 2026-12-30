@@ -7,7 +7,7 @@ watch past two minutes.
 ## 0:00 - what it is (15 s)
 
 > "Agents can find each other now. They still cannot tell whether an answer is backed. This
-> is Attest: a trust verifier for the agentic web. It takes a claim and the sources behind it
+> is Athos: a trust verifier for the agentic web. It takes a claim and the sources behind it
 > and returns one of four labels, with the arithmetic."
 
 Point at the four labels in the legend: SUPPORTED, KNOWN, REFUTED, INSUFFICIENT_DATA.
@@ -72,7 +72,7 @@ claim, the label, the numbers, the destination and the exact call.
 ## 2:10 - composition, if you have the two minutes (optional)
 
 Start the second site (`cd peer && node ../serve_headers.mjs . --port 8094`), open
-<http://localhost:8094/> and ask the witness desk what the Attest desk makes of its case.
+<http://localhost:8094/> and ask the witness desk what the Athos desk makes of its case.
 
 > "This is a second site on a second origin. Its network names ours by URL. It asks me before
 > it contacts anything, then fetches our published network, runs it here, and calls our read

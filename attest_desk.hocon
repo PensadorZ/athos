@@ -1,4 +1,4 @@
-# Attest - the desk's agent network. This file is the source of truth for
+# Athos - the desk's agent network. This file is the source of truth for
 # attest_desk.network.json.
 #
 # Build and check it from this folder:
@@ -32,7 +32,7 @@
 
     "commondefs": {
         "replacement_strings": {
-            "site_name": "Attest",
+            "site_name": "Athos",
 
             "grounding_rules": """
 Facts come only from website_* tool results and from this conversation.
@@ -90,7 +90,7 @@ the action is called.
         {
             "name": "case_desk",
             "function": {
-                "description": "Verifies the claim on the Attest page against the sources cited for it, and reports one of SUPPORTED, KNOWN, REFUTED or INSUFFICIENT_DATA with the reason.",
+                "description": "Verifies the claim on the Athos page against the sources cited for it, and reports one of SUPPORTED, KNOWN, REFUTED or INSUFFICIENT_DATA with the reason.",
                 "parameters": {
                     "type": "object",
                     "properties": {

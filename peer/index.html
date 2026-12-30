@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peer Witness - a second site that composes</title>
-<meta name="description" content="A minimal agent site whose network calls the Attest desk on another origin, after the visitor agrees.">
+<meta name="description" content="A minimal agent site whose network calls the Athos desk on another origin, after the visitor agrees.">
 <link rel="icon" href="data:,">
 <link rel="agent-manifest" href="./agent-manifest.json">
 <link rel="stylesheet" href="./styles.css">
@@ -13,18 +13,18 @@
 <main class="wrap">
   <header class="head">
     <p class="mark">Peer Witness</p>
-    <p class="tagline">A second site, on its own origin, that calls the Attest desk</p>
+    <p class="tagline">A second site, on its own origin, that calls the Athos desk</p>
   </header>
 
   <p class="lede">
-    This site publishes its own network, <code>witness_desk</code>, and one tool: the Attest desk at
+    This site publishes its own network, <code>witness_desk</code>, and one tool: the Athos desk at
     <code id="partner">http://localhost:8093/attest_desk</code>. That is a different origin with a
     different manifest and a different network file. When you ask, this page fetches those two
-    public files, runs Attest's network here in your browser, and asks Attest's own origin for the
+    public files, runs Athos's network here in your browser, and asks Athos's own origin for the
     actions it shares with this one.
   </p>
   <p class="note">
-    You are asked before anything is sent. Attest's actions run on Attest's origin, not here, and
+    You are asked before anything is sent. Athos's actions run on Athos's origin, not here, and
     this site can never publish a verdict or write to the desk's ledger: the write is not shared.
   </p>
 

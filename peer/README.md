@@ -1,6 +1,6 @@
 # Peer Witness - a second site that composes
 
-A minimal agent site, on its own origin, whose network calls the Attest desk in the folder
+A minimal agent site, on its own origin, whose network calls the Athos desk in the folder
 next door. It exists to show one thing the desk could not show on its own: that `attest_desk`
 is importable by another site, with the consent step the spec asks for, and that the desk's
 actions really run on the desk's origin.
@@ -27,7 +27,7 @@ cd attest/peer  && node ../serve_headers.mjs . --port 8094
 
 Open <http://localhost:8094/> and ask:
 
-> What does the Attest desk make of the case on its page?
+> What does the Athos desk make of the case on its page?
 
 ## What you should see
 

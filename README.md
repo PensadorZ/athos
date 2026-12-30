@@ -1,4 +1,4 @@
-# Attest - a trust verifier for the agentic web
+# Athos - a trust verifier for the agentic web
 
 An open agentic website, built for the Open Agentic Web Challenge (Cognizant, Devpost).
 It takes a claim and the sources behind it and returns one of four labels, with the
@@ -163,7 +163,7 @@ cd attest && node serve_headers.mjs . --port 8093
 cd attest/peer && node ../serve_headers.mjs . --port 8094
 ```
 
-Open <http://localhost:8094/>, ask the witness desk what the Attest desk makes of its case,
+Open <http://localhost:8094/>, ask the witness desk what the Athos desk makes of its case,
 and watch the consent card. `peer/README.md` has the full walkthrough, what to expect at each
 step, and what to do when it does not work.
 

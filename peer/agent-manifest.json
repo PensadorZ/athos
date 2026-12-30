@@ -5,14 +5,14 @@
       "name": "witness_desk",
       "front_man": "witness",
       "hocon": "./witness_desk.network.json",
-      "description": "A second, minimal site that composes. It asks the Attest desk, published on another origin, what it makes of the case on its page, and reports the answer here. Attest's network is fetched and run in this browser; only Attest's published files and its read actions cross the origin.",
+      "description": "A second, minimal site that composes. It asks the Athos desk, published on another origin, what it makes of the case on its page, and reports the answer here. Athos's network is fetched and run in this browser; only Athos's published files and its read actions cross the origin.",
       "tags": [
         "agentified-website",
         "open-agentic-web",
         "composition"
       ],
       "sample_queries": [
-        "Ask the Attest desk what it makes of the case on its page.",
+        "Ask the Athos desk what it makes of the case on its page.",
         "What label does the desk give, and on what arithmetic?"
       ]
     }
@@ -29,7 +29,7 @@
   "peer_policy": {
     "mode": "list",
     "deny_origins": [],
-    "note": "One partner origin, the Attest desk in the folder next door, served on 8093. The reference runtime reads partner origins from allowed_peers and asks the visitor before each contact. Add the published https origin here when the pair is deployed."
+    "note": "One partner origin, the Athos desk in the folder next door, served on 8093. The reference runtime reads partner origins from allowed_peers and asks the visitor before each contact. Add the published https origin here when the pair is deployed."
   },
   "theme": {
     "primary": "#2b4a78"

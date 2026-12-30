@@ -10,7 +10,7 @@
 const status = document.querySelector("#witness-status");
 const siteBase = new URL("./", import.meta.url).href;
 
-const GREETING = "I am the witness desk. I have one tool: the Attest desk on another origin. "
+const GREETING = "I am the witness desk. I have one tool: the Athos desk on another origin. "
   + "Ask me to find out what the desk makes of its case, and I will ask you before I contact it.";
 
 try {
