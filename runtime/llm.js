@@ -13,6 +13,121 @@ export function isMockResponse(configuredMock, routeKind, model) {
   return !!configuredMock || routeKind === "mock" || /neuro-san-mock/.test(model || "");
 }
 
+/** Words that mean the visitor is asking about the case on the page. */
+const CASE_WORDS = ["caso", "case", "verific", "claim", "afirmac", "premisa", "premise", "fuente",
+  "source", "etiqueta", "label", "veredicto", "verdict", "umbral", "kappa", "riesgo", "risk",
+  "audit", "public", "desk", "informe", "report", "sostiene", "support", "refut", "known"];
+
+function looksAboutTheCase(request) {
+  const text = String(request || "").toLowerCase();
+  return CASE_WORDS.some((word) => text.includes(word));
+}
+
+function mockPlural(count, one, many) {
+  return count === 1 ? one : (many || one + "s");
+}
+
+function mockClaim(value) {
+  return String(value || "").trim().replace(/[.\s]+$/, "");
+}
+
+function mockNumber(value) {
+  return typeof value === "number" && Number.isFinite(value) ? value.toFixed(2) : String(value ?? "?");
+}
+
+/** Walk one tool result and keep the facts the desk already computed. */
+function mockCollect(value, facts, depth = 0) {
+  if (value == null || depth > 8) return;
+  if (typeof value === "string") {
+    // Never re-read assistant text. A mock summary inside a tool result is the previous
+    // turn coming back, and echoing it is what made the reply grow every turn. The prose
+    // is dropped; only a JSON payload inside it is read, for its facts.
+    if (value.includes("(mock summary)")) {
+      const at = value.indexOf("{");
+      if (at === -1) return;
+      try { mockCollect(JSON.parse(value.slice(at)), facts, depth + 1); } catch { /* prose only */ }
+      return;
+    }
+    const trimmed = value.trim();
+    if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+      try { mockCollect(JSON.parse(trimmed), facts, depth + 1); } catch { /* not JSON */ }
+    }
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) mockCollect(item, facts, depth + 1);
+    return;
+  }
+  if (typeof value !== "object") return;
+  if (value.status === "cancelled") facts.cancelled = true;
+  if (value.status === "unknown") facts.unknown = true;
+  if (value.ok === false) facts.refusal ??= value.reason || value.summary || "the site refused the call";
+  if (typeof value.claim === "string") facts.claim ??= value.claim;
+  if (typeof value.label === "string") facts.label ??= value.label;
+  if (typeof value.reason === "string") facts.reason ??= value.reason;
+  if (typeof value.risk === "string") facts.risk ??= value.risk;
+  if (typeof value.kappaDagger === "number") facts.kappaDagger ??= value.kappaDagger;
+  if (typeof value.kappaStar === "number") facts.kappaStar ??= value.kappaStar;
+  if (Array.isArray(value.premises)) facts.premiseCount ??= value.premises.length;
+  if (Array.isArray(value.families)) facts.familyCount ??= value.families.length;
+  if (typeof value.familyCount === "number") facts.familyCount ??= value.familyCount;
+  for (const key of ["result", "text", "content", "data"]) {
+    if (key in value) mockCollect(value[key], facts, depth + 1);
+  }
+}
+
+/** The mock's answer: what the desk can do, or what the desk just computed. */
+function mockReply({ request, messages, tools }) {
+  const witness = (tools || []).some((tool) => tool?.function?.name === "witness");
+  const facts = {};
+  for (const message of messages) {
+    if (message?.role !== "tool") continue;
+    const content = message.content;
+    if (content && typeof content === "object") mockCollect(content, facts);
+    else if (typeof content === "string") mockCollect(content, facts);
+  }
+
+  if (!looksAboutTheCase(request)) {
+    return witness
+      ? "I ask the desk, published next door, what it makes of the case on its page, and I ask you before I contact it."
+      : "I verify the claim on the page against the sources cited for it, and return SUPPORTED, KNOWN, REFUTED or INSUFFICIENT_DATA.";
+  }
+  if (facts.cancelled) {
+    return "You declined, so the desk was not contacted and nothing changed.";
+  }
+  if (facts.unknown) {
+    return "The call may or may not have reached the desk. Check the page before relying on this answer.";
+  }
+  if (facts.label) {
+    const claim = facts.claim ? `the claim "${mockClaim(facts.claim)}"` : "the claim on the page";
+    let reply = `The desk returns ${facts.label} for ${claim}.`;
+    reply += ` It needed kappa-dagger ${mockNumber(facts.kappaDagger)} against kappa-star ${mockNumber(facts.kappaStar)}`
+      + ` at ${facts.risk || "the stated"} risk`;
+    if (facts.premiseCount != null) reply += `, on ${facts.premiseCount} ${mockPlural(facts.premiseCount, "premise")}`;
+    if (facts.familyCount != null) {
+      reply += ` and ${facts.familyCount} independent ${mockPlural(facts.familyCount, "family", "families")}`;
+    }
+    reply += ".";
+    if (facts.reason) reply += ` ${facts.reason}`;
+    return reply;
+  }
+  if (facts.claim) {
+    let reply = `The case on the page is "${mockClaim(facts.claim)}".`;
+    if (facts.premiseCount != null) {
+      reply += ` It rests on ${facts.premiseCount} ${mockPlural(facts.premiseCount, "premise")}`
+        + ` at ${facts.risk || "the stated"} risk`;
+      if (facts.familyCount != null) {
+        reply += `, and its sources collapse into ${facts.familyCount} independent `
+          + `${mockPlural(facts.familyCount, "family", "families")}`;
+      }
+      reply += ".";
+    }
+    return reply;
+  }
+  if (facts.refusal) return `The site refused: ${facts.refusal}`;
+  return "I have no grounded result from the desk to report for this request.";
+}
+
 export function browserMockCompletion(messages = [], tools = []) {
   const called = new Set(messages.filter((m) => m?.role === "tool" && m.name).map((m) => m.name));
   const available = (tools || []).map((tool) => tool?.function).filter((fn) => fn?.name);
@@ -38,10 +153,7 @@ export function browserMockCompletion(messages = [], tools = []) {
       model: "neuro-san-mock-browser",
     };
   }
-  const results = messages.filter((m) => m?.role === "tool").map((m) => String(m.content || ""));
-  const content = results.length
-    ? `(mock summary) Based on the tools I consulted: ${results.join(" ").slice(0, 1200)}`
-    : "(mock) I have no grounded tool output to summarize for this request.";
+  const content = mockReply({ request, messages, tools });
   return { content, toolCalls: [], finishReason: "stop", usage: null, model: "neuro-san-mock-browser" };
 }
 
