@@ -131,9 +131,27 @@ function mockReply({ request, messages, tools }) {
 export function browserMockCompletion(messages = [], tools = []) {
   const called = new Set(messages.filter((m) => m?.role === "tool" && m.name).map((m) => m.name));
   const available = (tools || []).map((tool) => tool?.function).filter((fn) => fn?.name);
-  const next = available.find((fn) => !called.has(fn.name));
   const lastUser = [...messages].reverse().find((m) => m?.role === "user");
   const request = typeof lastUser?.content === "string" ? lastUser.content : JSON.stringify(lastUser?.content || "");
+  // The scripted model is a stand-in, not a reader: it answers a question that is not
+  // about the case with one sentence and calls nothing.
+  if (!looksAboutTheCase(request)) {
+    const witness = available.some((fn) => fn.name === "witness");
+    return {
+      content: witness
+        ? "I ask the desk, published next door, what it makes of the case on its page, and I ask you before I contact it."
+        : "I verify the claim on the page against the sources cited for it, and return SUPPORTED, KNOWN, REFUTED or INSUFFICIENT_DATA.",
+      toolCalls: [],
+      finishReason: "stop",
+      usage: null,
+      model: "neuro-san-mock-browser",
+    };
+  }
+  // It writes nothing unless the visitor asked it to: a question about the case never
+  // reaches the desk's one irreversible action.
+  const askedToPublish = ["public", "publish", "recibo", "receipt"].some((word) => String(request).toLowerCase().includes(word));
+  const planned = available.filter((fn) => askedToPublish || !/^publish_/.test(fn.name));
+  const next = planned.find((fn) => !called.has(fn.name));
   if (next) {
     const args = {};
     const schema = next.parameters || {};
