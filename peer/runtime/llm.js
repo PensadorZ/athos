@@ -78,7 +78,7 @@ function mockCollect(value, facts, depth = 0) {
 
 /** The mock's answer: what the desk can do, or what the desk just computed. */
 function mockReply({ request, messages, tools }) {
-  const witness = (tools || []).some((tool) => tool?.function?.name === "witness");
+  const witness = (tools || []).some((tool) => /witness/i.test(tool?.function?.name || ""));
   const facts = {};
   for (const message of messages) {
     if (message?.role !== "tool") continue;
@@ -136,7 +136,7 @@ export function browserMockCompletion(messages = [], tools = []) {
   // The scripted model is a stand-in, not a reader: it answers a question that is not
   // about the case with one sentence and calls nothing.
   if (!looksAboutTheCase(request)) {
-    const witness = available.some((fn) => fn.name === "witness");
+    const witness = available.some((fn) => /witness/i.test(fn.name));
     return {
       content: witness
         ? "I ask the desk, published next door, what it makes of the case on its page, and I ask you before I contact it."
@@ -150,7 +150,7 @@ export function browserMockCompletion(messages = [], tools = []) {
   // It writes nothing unless the visitor asked it to: a question about the case never
   // reaches the desk's one irreversible action.
   const askedToPublish = ["public", "publish", "recibo", "receipt"].some((word) => String(request).toLowerCase().includes(word));
-  const planned = available.filter((fn) => askedToPublish || !/^publish_/.test(fn.name));
+  const planned = available.filter((fn) => askedToPublish || !/publish/i.test(fn.name));
   const next = planned.find((fn) => !called.has(fn.name));
   if (next) {
     const args = {};
