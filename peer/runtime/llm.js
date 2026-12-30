@@ -36,8 +36,12 @@ function mockNumber(value) {
 }
 
 /** Walk one tool result and keep the facts the desk already computed. */
-function mockCollect(value, facts, depth = 0) {
+function mockCollect(value, facts, depth = 0, seen = new WeakSet()) {
   if (value == null || depth > 8) return;
+  if (typeof value === "object") {
+    if (seen.has(value)) return;
+    seen.add(value);
+  }
   if (typeof value === "string") {
     // Never re-read assistant text. A mock summary inside a tool result is the previous
     // turn coming back, and echoing it is what made the reply grow every turn. The prose
@@ -72,7 +76,9 @@ function mockCollect(value, facts, depth = 0) {
   if (value.status === "unknown") facts.unknown = true;
   if (value.ok === false) facts.refusal ??= value.reason || value.summary || "the site refused the call";
   if (typeof value.claim === "string") facts.claim ??= value.claim;
-  if (typeof value.label === "string") facts.label ??= value.label;
+  if (typeof value.label === "string" && /^(SUPPORTED|KNOWN|REFUTED|INSUFFICIENT_DATA)$/.test(value.label)) {
+    facts.label ??= value.label;
+  }
   if (typeof value.reason === "string") facts.reason ??= value.reason;
   if (typeof value.risk === "string") facts.risk ??= value.risk;
   if (typeof value.kappaDagger === "number" && Number.isFinite(value.kappaDagger)) facts.kappaDagger ??= value.kappaDagger;
@@ -80,8 +86,10 @@ function mockCollect(value, facts, depth = 0) {
   if (Array.isArray(value.premises)) facts.premiseCount ??= value.premises.length;
   if (Array.isArray(value.families)) facts.familyCount ??= value.families.length;
   if (typeof value.familyCount === "number") facts.familyCount ??= value.familyCount;
-  for (const key of ["result", "text", "content", "data"]) {
-    if (key in value) mockCollect(value[key], facts, depth + 1);
+  // Walk every field: a specialist's answer can arrive under any key name.
+  for (const key of Object.keys(value)) {
+    if (key === "premises" || key === "families" || key === "sources") continue;
+    mockCollect(value[key], facts, depth + 1);
   }
 }
 
