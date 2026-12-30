@@ -10,7 +10,7 @@ watch past two minutes.
 > is Athos: a trust verifier for the agentic web. It takes a claim and the sources behind it
 > and returns one of four labels, with the arithmetic."
 
-Point at the four labels in the legend: SUPPORTED, KNOWN, REFUTED, INSUFFICIENT_DATA.
+Point at the four labels in the legend: SUPPORTED, ON RECORD, REFUTED, INSUFFICIENT_DATA.
 
 ## 0:15 - the case (20 s)
 
@@ -46,7 +46,7 @@ Click **A record that contradicts**, then **Verify**. Then **A claim the desk al
 audited**, then **Verify**.
 
 > "A primary record contradicts the first premise at 0.90, so the claim is REFUTED. And this
-> claim was audited before: the desk answers KNOWN and cites the audit instead of redoing it."
+> claim was audited before: the desk answers ON RECORD and cites the audit instead of redoing it."
 
 ## 1:30 - the agents (20 s)
 

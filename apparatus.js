@@ -30,7 +30,7 @@
  * The four labels:
  *
  *   SUPPORTED          every premise reaches kappa-star with independent families.
- *   KNOWN              the same claim is already in the desk's ledger at kappa-star,
+ *   ON RECORD          the same claim is already in the desk's ledger at kappa-star,
  *                      and nothing in this case overturns it.
  *   REFUTED            a premise is contradicted at kappa-star, above its support.
  *   INSUFFICIENT_DATA  neither the claim nor its negation reaches kappa-star.
@@ -64,8 +64,8 @@ export const LABELS = {
     title: "SUPPORTED",
     sentence: "Every premise reaches the threshold the risk demands, on independent families.",
   },
-  KNOWN: {
-    title: "KNOWN",
+  ON_RECORD: {
+    title: "ON RECORD",
     sentence: "The desk has audited this claim before and nothing in this case overturns it.",
   },
   REFUTED: {
@@ -318,7 +318,7 @@ export function analyse(caseData) {
 
 /**
  * The label a case earns once the desk's ledger is consulted. A claim the desk has
- * already audited comes back KNOWN, unless this case refutes it.
+ * already audited comes back ON RECORD, unless this case refutes it.
  *
  * :param analysis: The result of analyse().
  * :param ledger: The desk's ledger entries, newest first.
@@ -339,7 +339,7 @@ export function withLedger(analysis, ledger) {
   if (analysis.label !== "SUPPORTED") return { ...analysis, ledgerEntry: prior };
   return {
     ...analysis,
-    label: "KNOWN",
+    label: "ON RECORD",
     ledgerEntry: prior,
     reason: `The desk audited this claim on ${prior.date} as ${prior.label} at kappa-dagger ${fmt(prior.kappaDagger)} `
       + `(audit ${prior.id}). This case reaches ${fmt(analysis.kappaDagger)} with the same families, `

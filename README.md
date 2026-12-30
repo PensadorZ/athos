@@ -7,7 +7,7 @@ arithmetic it used:
 | Label | When the desk returns it |
 | --- | --- |
 | `SUPPORTED` | Every premise reaches the threshold the risk demands, on independent families. |
-| `KNOWN` | The claim is already in the desk's ledger, and nothing in this case overturns it. |
+| `ON RECORD` | The claim is already in the desk's ledger, and nothing in this case overturns it. |
 | `REFUTED` | A premise is contradicted at the threshold, above whatever supports it. |
 | `INSUFFICIENT_DATA` | The evidence does not reach the threshold. The desk refuses to label the claim. |
 
@@ -121,7 +121,7 @@ change what the desk says about the same case.
 action, its arguments and the receipt it is about to write, in this site's own dialog, and
 nothing is written unless the visitor confirms. Publishing records the receipt in the case
 file, and it puts a `SUPPORTED` claim in the ledger, which is what makes the next audit of
-that claim answer `KNOWN`. That is the one confirmation in the flow, and it is at the
+that claim answer `ON RECORD`. That is the one confirmation in the flow, and it is at the
 publish.
 
 ## Composition
@@ -201,7 +201,7 @@ page, and no good for checking the site.
 3. Switch to **A record that contradicts**: a primary record contradicts the first premise
    at 0.90, and the answer is `REFUTED`.
 4. Switch to **A claim the desk already audited**: the ledger holds the earlier audit, so
-   the answer is `KNOWN`.
+   the answer is `ON RECORD`.
 5. **Run the four steps** under "The four agents" shows each agent's action and its result,
    with no model involved.
 6. **Ask the desk** runs the same network as a conversation. Add your own provider key in

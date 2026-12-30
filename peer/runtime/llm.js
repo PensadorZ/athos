@@ -49,7 +49,7 @@ function mockCollect(value, facts, depth = 0, seen = new WeakSet()) {
     // is dropped; only a JSON payload inside it is read, for its facts.
     // A bounded read of any tool text: the four labels and the two kappa numbers are
     // facts, and keeping only those cannot grow with the conversation.
-    const label = value.match(/\b(SUPPORTED|KNOWN|REFUTED|INSUFFICIENT_DATA)\b/);
+    const label = value.match(/\b(SUPPORTED|ON RECORD|REFUTED|INSUFFICIENT_DATA)\b/);
     if (label) facts.label ??= label[1];
     const kappas = value.match(/kappa-dagger\s+([0-9.]+)\s+against\s+kappa-star\s+([0-9.]+)/i);
     if (kappas) {
@@ -77,7 +77,7 @@ function mockCollect(value, facts, depth = 0, seen = new WeakSet()) {
   if (value.status === "unknown") facts.unknown = true;
   if (value.ok === false) facts.refusal ??= value.reason || value.summary || "the site refused the call";
   if (typeof value.claim === "string") facts.claim ??= value.claim;
-  if (typeof value.label === "string" && /^(SUPPORTED|KNOWN|REFUTED|INSUFFICIENT_DATA)$/.test(value.label)) {
+  if (typeof value.label === "string" && /^(SUPPORTED|ON RECORD|REFUTED|INSUFFICIENT_DATA)$/.test(value.label)) {
     facts.label ??= value.label;
   }
   if (typeof value.reason === "string") facts.reason ??= value.reason;
@@ -110,7 +110,7 @@ function mockReply({ request, messages, tools }) {
   if (!looksAboutTheCase(request)) {
     return witness
       ? "I ask the desk, published next door, what it makes of the case on its page, and I ask you before I contact it."
-      : "I verify the claim on the page against the sources cited for it, and return SUPPORTED, KNOWN, REFUTED or INSUFFICIENT_DATA.";
+      : "I verify the claim on the page against the sources cited for it, and return SUPPORTED, ON RECORD, REFUTED or INSUFFICIENT_DATA.";
   }
   if (facts.cancelled) {
     return "You declined, so the desk was not contacted and nothing changed.";
@@ -164,7 +164,7 @@ export function browserMockCompletion(messages = [], tools = []) {
     return {
       content: witness
         ? "I ask the desk, published next door, what it makes of the case on its page, and I ask you before I contact it."
-        : "I verify the claim on the page against the sources cited for it, and return SUPPORTED, KNOWN, REFUTED or INSUFFICIENT_DATA.",
+        : "I verify the claim on the page against the sources cited for it, and return SUPPORTED, ON RECORD, REFUTED or INSUFFICIENT_DATA.",
       toolCalls: [],
       finishReason: "stop",
       usage: null,

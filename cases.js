@@ -156,12 +156,12 @@ export const DEMO_CASES = [
     risk: "high",
     premises: YARD_PREMISES,
     sources: [YARD_NOTICE_POST, YARD_NOTICE_WIRE, YARD_TRADES_BULLETIN],
-    lesson: "The ledger holds an audit of this claim, so the desk answers KNOWN and cites it instead of re-deriving.",
+    lesson: "The ledger holds an audit of this claim, so the desk answers ON RECORD and cites it instead of re-deriving.",
   },
 ];
 
 /**
- * One seeded ledger entry, so a visitor can see what KNOWN means without auditing
+ * One seeded ledger entry, so a visitor can see what ON RECORD means without auditing
  * anything first. A real deployment fills the ledger from its own audits; this one is
  * marked as seeded wherever it is shown.
  */

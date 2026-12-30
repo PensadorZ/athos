@@ -80,7 +80,7 @@ code, .mono { font-family: var(--mono); font-size: 0.88em; }
   border-radius: 4px; white-space: nowrap; font-weight: 600; border: 1px solid;
 }
 .tag-supported { color: var(--green); border-color: #b9d3c9; background: var(--green-soft); }
-.tag-known { color: var(--slate); border-color: #bccbe0; background: var(--slate-soft); }
+.tag-on-record { color: var(--slate); border-color: #bccbe0; background: var(--slate-soft); }
 .tag-refuted { color: var(--rust); border-color: #e3c3b8; background: var(--rust-soft); }
 .tag-insufficient { color: var(--ochre); border-color: #e0cf9f; background: var(--ochre-soft); }
 
@@ -171,8 +171,8 @@ button:focus-visible, .case-tab:focus-visible, .risk-option:focus-visible { outl
 
 .verdict[data-label="SUPPORTED"] .verdict-name { color: var(--green); }
 .verdict[data-label="SUPPORTED"] .dot { background: var(--green); }
-.verdict[data-label="KNOWN"] .verdict-name { color: var(--slate); }
-.verdict[data-label="KNOWN"] .dot { background: var(--slate); }
+.verdict[data-label="ON RECORD"] .verdict-name { color: var(--slate); }
+.verdict[data-label="ON RECORD"] .dot { background: var(--slate); }
 .verdict[data-label="REFUTED"] .verdict-name { color: var(--rust); }
 .verdict[data-label="REFUTED"] .dot { background: var(--rust); }
 .verdict[data-label="INSUFFICIENT_DATA"] .verdict-name { color: var(--ochre); }
@@ -378,3 +378,11 @@ button:focus-visible, .case-tab:focus-visible, .risk-option:focus-visible { outl
 .agent-step .out.idle { color: var(--muted); font-style: italic; }
 @media (max-width: 960px) { .agent-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .agent-steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Method 2: the epistemic cycle, kept apart from the apparatus rules above. */
+.method-2-block { margin-top: 30px; }
+.method-2-block h3 { font-family: var(--serif); font-size: 1.08rem; margin: 0 0 8px; font-weight: 600; }
+.method-2-block p { margin: 0 0 8px; font-size: 0.9rem; color: var(--ink-soft); max-width: 74ch; }
+.method-2-block code { display: inline-block; margin: 0 0 8px; }
+.method .rules code { display: inline-block; margin: 0 0 6px; color: var(--ink); }
+.method .sources th, .method .sources td { padding-right: 14px; }

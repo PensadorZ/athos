@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Athos - a trust verifier for the agentic web</title>
-<meta name="description" content="Athos takes a claim and the sources behind it and returns SUPPORTED, KNOWN, REFUTED or INSUFFICIENT_DATA. Independence of sources is structural: two citations from one origin are one source.">
+<meta name="description" content="Athos takes a claim and the sources behind it and returns SUPPORTED, ON RECORD, REFUTED or INSUFFICIENT_DATA. Independence of sources is structural: two citations from one origin are one source.">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="agent-manifest" href="./agent-manifest.json">
 <link rel="stylesheet" href="./styles.css">
@@ -20,6 +20,7 @@
       <a href="#desk">The desk</a>
       <a href="#agents">The agents</a>
       <a href="#method">Method</a>
+      <a href="#method-2">Method 2</a>
       <a href="#ledger">Ledger</a>
       <a href="#assistant">Ask the desk</a>
     </nav>
@@ -37,7 +38,7 @@
     </p>
     <ul class="legend">
       <li><span class="tag tag-supported">SUPPORTED</span> Every premise reaches the threshold the risk demands, on independent families.</li>
-      <li><span class="tag tag-known">KNOWN</span> The desk has audited this claim before and nothing here overturns it.</li>
+      <li><span class="tag tag-on-record">ON RECORD</span> The desk has audited this claim before and nothing here overturns it.</li>
       <li><span class="tag tag-refuted">REFUTED</span> A premise is contradicted at the threshold, above whatever supports it.</li>
       <li><span class="tag tag-insufficient">INSUFFICIENT_DATA</span> The evidence does not reach the threshold. The desk refuses to label it.</li>
     </ul>
@@ -152,12 +153,110 @@
     </ol>
   </section>
 
+  <section id="method-2" class="wrap method" aria-labelledby="method-2-heading">
+    <h2 id="method-2-heading">Method 2 &mdash; the epistemic cycle underneath</h2>
+    <p class="lede narrow">
+      Method describes what the interface does. Method 2 is the epistemic cycle underneath it, from
+      ADR-028 v1.5: four labels derived from K&dagger;, D&dagger; and &kappa;&dagger;, one admission
+      gate, and the threshold that separates the last two. The desk is a worked instance of the
+      cycle, not a second theory.
+    </p>
+    <ol class="rules">
+      <li>
+        <h3>PROPOSED</h3>
+        <p><code>PROPOSED = &Omega; &setminus; (K&dagger; &cup; D&dagger;)</code></p>
+        <p>What has been neither admitted to K&dagger; nor discarded. It exists and does not manifest
+        as knowledge, so it is never handled as a fact.</p>
+      </li>
+      <li>
+        <h3>ACTIVE</h3>
+        <p><code>ACTIVE = { &phi; &isin; K&dagger; : &kappa;&dagger;(&phi;) &lt; &kappa;* }</code></p>
+        <p>Admitted through the gate, and still below the threshold the risk demands. It sits inside
+        K&dagger;, and the desk refuses to report it as established.</p>
+      </li>
+      <li>
+        <h3>KNOWN</h3>
+        <p><code>KNOWN = { &phi; &isin; K&dagger; : &kappa;&dagger;(&phi;) &ge; &kappa;* }</code></p>
+        <p>Admitted, and above the threshold on supports that are independent: disjoint roots, disjoint
+        dependence families, accredited provenance. This is the theory's label, not the desk's: the
+        desk's ON RECORD is memory of an audit, not a threshold reached here.</p>
+      </li>
+      <li>
+        <h3>REFUTED</h3>
+        <p><code>REFUTED = D&dagger; &cap; &Omega;</code></p>
+        <p>Discarded with its provenance. A discarded support is recorded, not deleted, so a later
+        rehabilitation can be told apart from a revival.</p>
+      </li>
+    </ol>
+    <p class="fineprint">The four are one partition: <code>&Omega; = PROPOSED &sqcup; ACTIVE &sqcup; KNOWN &sqcup; REFUTED</code>.
+    They are not independent variables; each one is derived from K&dagger;, D&dagger; and &kappa;&dagger;.</p>
+
+    <div class="method-2-block">
+      <h3>The admission gate</h3>
+      <p><code>G = j&#8321; &middot; j&#8322; &middot; (1 &minus; d)</code></p>
+      <p>An object moves from PROPOSED to ACTIVE only when G holds. j&#8321; is live anchoring: at
+      least one whole support whose roots belong to trusted provenance classes and have not been
+      discarded, which includes membership in X<sup>D</sup>, the live anchoring. j&#8322; is
+      independent backing: &kappa;&dagger;(&phi;) &ge; &kappa;*. (1 &minus; d) is the discount the ADR
+      carries from Part I v2. Closeness between embeddings decides neither judgment: embeddings
+      retrieve candidates and supports, they do not validate them.</p>
+    </div>
+
+    <div class="method-2-block">
+      <h3>The threshold that separates ACTIVE from KNOWN</h3>
+      <p>ACTIVE becomes KNOWN when &kappa;&dagger; &ge; &kappa;*, and &kappa;&dagger; counts only
+      supports that are independent:</p>
+      <p><code>Indep(P&#7522;, P&#11388;) &hArr; R(P&#7522;) &cap; R(P&#11388;) = &empty; &and; &#119863;(P&#7522;) &cap; &#119863;(P&#11388;) = &empty; &and; acr(P&#7522;) &and; acr(P&#11388;)</code></p>
+      <p>with R the roots, &#119863; the dependence family and acr the accreditation of provenance.
+      Independence is never presumed: several outputs of one base model, of the syllogism engine and
+      of the parser are one family and do not add to &kappa;&dagger;. Losing the backing moves KNOWN
+      back to ACTIVE without leaving K&dagger;.</p>
+    </div>
+
+    <div class="method-2-block">
+      <h3>What the desk shows, and what the cycle says</h3>
+      <div class="table-wrap">
+        <table class="sources">
+          <thead>
+            <tr><th>The desk shows</th><th>The cycle says</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-supported">SUPPORTED</span></td>
+              <td><code>KNOWN</code></td>
+              <td>Every premise reaches &kappa;&dagger; &ge; &kappa;* on independent families: admitted, and above the threshold.</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-on-record">ON RECORD</span></td>
+              <td><code>KNOWN</code></td>
+              <td>The claim is already in the ledger with an audit at &kappa;*, so it sits in K&dagger; above the threshold. Same label, reached from memory instead of from a fresh derivation; the receipt is the audit trail.</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-refuted">REFUTED</span></td>
+              <td><code>REFUTED</code></td>
+              <td>A premise is contradicted at the threshold, so the claim enters D&dagger;.</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-insufficient">INSUFFICIENT_DATA</span></td>
+              <td><code>ACTIVE</code> or <code>PROPOSED</code></td>
+              <td>The evidence does not reach &kappa;*. The desk's refusal does not say which one: if the case passes the gate and &kappa;&dagger; &lt; &kappa;*, the cycle calls it ACTIVE; if it never passes the gate, PROPOSED.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fineprint">Two scales, one symbol. The desk's &kappa;* is a probability between 0 and 1:
+      0.60 at low risk, 0.75 at medium, 0.85 at high. ADR-028 fixes &kappa;* &ge; 1 on its own scale.
+      The comparison &kappa;&dagger; against &kappa;* is the same in both; the numbers are not
+      interchangeable.</p>
+    </div>
+  </section>
+
   <section id="ledger" class="wrap ledger" aria-labelledby="ledger-heading">
     <div class="ledger-head">
       <h2 id="ledger-heading">The ledger</h2>
       <p class="lede narrow">
         Every audit the desk completes is recorded here, in this browser. A claim that is already in
-        the ledger comes back KNOWN, with a pointer to the audit, instead of being re-derived.
+        the ledger comes back ON RECORD, with a pointer to the audit, instead of being re-derived.
       </p>
     </div>
     <div id="ledger-list" class="ledger-list"></div>
@@ -173,9 +272,10 @@
     <p class="assistant-note">
       The network runs on the model and key you choose in <strong>&#9881; AI model settings</strong>.
       With no key it runs on a scripted model, so you can watch it work without entering anything:
-      that model calls each tool in turn and echoes the raw results instead of writing prose. Add
-      your own key to have the desk answer in words. Your key stays in this browser and is sent only
-      to the provider you choose: never in a URL, a manifest, a prompt or a tool argument.
+      that model calls the tools in turn and answers from what they return, in short sentences, with
+      no language model behind it. Add your own key to have the desk answer in its own words. Your key
+      stays in this browser and is sent only to the provider you choose: never in a URL, a manifest,
+      a prompt or a tool argument.
     </p>
     <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still use the desk above.</p>
     <div id="agent-app">

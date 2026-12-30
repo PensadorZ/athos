@@ -166,7 +166,7 @@ export class Desk {
    * record of what the desk asserted and when, and the desk does not take it back.
    *
    * This is the desk's only write. It records the receipt, and it puts a SUPPORTED claim
-   * in the ledger, which is what makes the next audit of that claim come back KNOWN. Both
+   * in the ledger, which is what makes the next audit of that claim come back ON RECORD. Both
    * writes happen together, after the visitor has confirmed the receipt.
    */
   publish() {
@@ -203,7 +203,7 @@ export class Desk {
       receipt,
       ledgerEntry: recorded ? recorded.id : null,
       note: "The receipt is in the case file for this browser."
-        + (recorded ? " The claim is in the ledger, so the next audit of it answers KNOWN." : ""),
+        + (recorded ? " The claim is in the ledger, so the next audit of it answers ON RECORD." : ""),
     };
   }
 
@@ -573,7 +573,7 @@ function renderLedger() {
     parts.push(el("div", { class: "ledger-entry" },
       el("span", { class: "id", text: entry.id }),
       el("span", { class: "claim", text: entry.claim }),
-      el("span", { class: `tag tag-${entry.label.toLowerCase().replace("_", "-")}`, text: entry.label }),
+      el("span", { class: `tag tag-${entry.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, text: entry.label }),
       el("span", { class: "meta", text: `${entry.date} - kappa-dagger ${fmt(entry.kappaDagger)} against kappa-star `
         + `${fmt(entry.kappaStar)}${entry.seeded ? " - seeded demo entry" : ""}` }),
     ));
@@ -584,7 +584,7 @@ function renderLedger() {
       parts.push(el("div", { class: "ledger-entry" },
         el("span", { class: "id", text: receipt.id }),
         el("span", { class: "claim", text: receipt.claim }),
-        el("span", { class: `tag tag-${receipt.label.toLowerCase().replace("_", "-")}`, text: receipt.label }),
+        el("span", { class: `tag tag-${receipt.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, text: receipt.label }),
         el("span", { class: "meta", text: `${receipt.at} - published by the desk` }),
       ));
     }

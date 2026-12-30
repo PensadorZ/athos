@@ -5,7 +5,7 @@
       "name": "attest_desk",
       "front_man": "case_desk",
       "hocon": "./attest_desk.network.json",
-      "description": "Verify a claim against the sources behind it. The desk groups the sources into families by the origin each fact comes from, combines their weights, and returns SUPPORTED, KNOWN, REFUTED or INSUFFICIENT_DATA with the arithmetic.",
+      "description": "Verify a claim against the sources behind it. The desk groups the sources into families by the origin each fact comes from, combines their weights, and returns SUPPORTED, ON RECORD, REFUTED or INSUFFICIENT_DATA with the arithmetic.",
       "tags": [
         "agentified-website",
         "open-agentic-web",
