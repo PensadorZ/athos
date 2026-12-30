@@ -32,7 +32,7 @@ function mockClaim(value) {
 }
 
 function mockNumber(value) {
-  return typeof value === "number" && Number.isFinite(value) ? value.toFixed(2) : String(value ?? "?");
+  return typeof value === "number" && Number.isFinite(value) ? value.toFixed(2) : "?";
 }
 
 /** Walk one tool result and keep the facts the desk already computed. */
@@ -75,8 +75,8 @@ function mockCollect(value, facts, depth = 0) {
   if (typeof value.label === "string") facts.label ??= value.label;
   if (typeof value.reason === "string") facts.reason ??= value.reason;
   if (typeof value.risk === "string") facts.risk ??= value.risk;
-  if (typeof value.kappaDagger === "number") facts.kappaDagger ??= value.kappaDagger;
-  if (typeof value.kappaStar === "number") facts.kappaStar ??= value.kappaStar;
+  if (typeof value.kappaDagger === "number" && Number.isFinite(value.kappaDagger)) facts.kappaDagger ??= value.kappaDagger;
+  if (typeof value.kappaStar === "number" && Number.isFinite(value.kappaStar)) facts.kappaStar ??= value.kappaStar;
   if (Array.isArray(value.premises)) facts.premiseCount ??= value.premises.length;
   if (Array.isArray(value.families)) facts.familyCount ??= value.families.length;
   if (typeof value.familyCount === "number") facts.familyCount ??= value.familyCount;
