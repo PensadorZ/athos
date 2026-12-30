@@ -64,7 +64,7 @@ export const LABELS = {
     title: "SUPPORTED",
     sentence: "Every premise reaches the threshold the risk demands, on independent families.",
   },
-  ON_RECORD: {
+  "ON RECORD": {
     title: "ON RECORD",
     sentence: "The desk has audited this claim before and nothing in this case overturns it.",
   },
