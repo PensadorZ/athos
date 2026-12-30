@@ -31,8 +31,9 @@ function mockClaim(value) {
   return String(value || "").trim().replace(/[.\s]+$/, "");
 }
 
-function mockNumber(value) {
-  return typeof value === "number" && Number.isFinite(value) ? value.toFixed(2) : "?";
+function mockFinite(value) {
+  const number = typeof value === "number" ? value : (typeof value === "string" ? Number(value) : NaN);
+  return Number.isFinite(number) ? number : null;
 }
 
 /** Walk one tool result and keep the facts the desk already computed. */
@@ -81,8 +82,10 @@ function mockCollect(value, facts, depth = 0, seen = new WeakSet()) {
   }
   if (typeof value.reason === "string") facts.reason ??= value.reason;
   if (typeof value.risk === "string") facts.risk ??= value.risk;
-  if (typeof value.kappaDagger === "number" && Number.isFinite(value.kappaDagger)) facts.kappaDagger ??= value.kappaDagger;
-  if (typeof value.kappaStar === "number" && Number.isFinite(value.kappaStar)) facts.kappaStar ??= value.kappaStar;
+  const kappaDagger = mockFinite(value.kappaDagger);
+  const kappaStar = mockFinite(value.kappaStar);
+  if (kappaDagger != null) facts.kappaDagger ??= kappaDagger;
+  if (kappaStar != null) facts.kappaStar ??= kappaStar;
   if (Array.isArray(value.premises)) facts.premiseCount ??= value.premises.length;
   if (Array.isArray(value.families)) facts.familyCount ??= value.families.length;
   if (typeof value.familyCount === "number") facts.familyCount ??= value.familyCount;
@@ -118,8 +121,12 @@ function mockReply({ request, messages, tools }) {
   if (facts.label) {
     const claim = facts.claim ? `the claim "${mockClaim(facts.claim)}"` : "the claim on the page";
     let reply = `The desk returns ${facts.label} for ${claim}.`;
-    reply += ` It needed kappa-dagger ${mockNumber(facts.kappaDagger)} against kappa-star ${mockNumber(facts.kappaStar)}`
-      + ` at ${facts.risk || "the stated"} risk`;
+    const kappaDagger = mockFinite(facts.kappaDagger);
+    const kappaStar = mockFinite(facts.kappaStar);
+    reply += kappaDagger != null && kappaStar != null
+      ? ` It needed kappa-dagger ${kappaDagger.toFixed(2)} against kappa-star ${kappaStar.toFixed(2)}`
+        + ` at ${facts.risk || "the stated"} risk`
+      : ` It was judged at ${facts.risk || "the stated"} risk`;
     if (facts.premiseCount != null) reply += `, on ${facts.premiseCount} ${mockPlural(facts.premiseCount, "premise")}`;
     if (facts.familyCount != null) {
       reply += ` and ${facts.familyCount} independent ${mockPlural(facts.familyCount, "family", "families")}`;
