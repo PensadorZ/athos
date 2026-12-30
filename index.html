@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attest - a trust verifier for the agentic web</title>
+<meta name="description" content="Attest takes a claim and the sources behind it and returns SUPPORTED, KNOWN, REFUTED or INSUFFICIENT_DATA. Independence of sources is structural: two citations from one origin are one source.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="agent-manifest" href="./agent-manifest.json">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the desk</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="mark" href="./">Attest<span class="mark-dot">.</span></a>
+    <p class="tagline">A trust verifier for the agentic web</p>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#desk">The desk</a>
+      <a href="#agents">The agents</a>
+      <a href="#method">Method</a>
+      <a href="#ledger">Ledger</a>
+      <a href="#assistant">Ask the desk</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Open Agentic Web Challenge &middot; MVP Profile 0.3</p>
+    <h1>Agents can reach each other.<br>They still cannot tell whether an answer is backed.</h1>
+    <p class="lede">
+      Attest takes a claim and the sources behind it and returns one of four labels, with the
+      arithmetic it used. The next agent in the chain can act on the label instead of on the
+      confidence of the last one.
+    </p>
+    <ul class="legend">
+      <li><span class="tag tag-supported">SUPPORTED</span> Every premise reaches the threshold the risk demands, on independent families.</li>
+      <li><span class="tag tag-known">KNOWN</span> The desk has audited this claim before and nothing here overturns it.</li>
+      <li><span class="tag tag-refuted">REFUTED</span> A premise is contradicted at the threshold, above whatever supports it.</li>
+      <li><span class="tag tag-insufficient">INSUFFICIENT_DATA</span> The evidence does not reach the threshold. The desk refuses to label it.</li>
+    </ul>
+  </section>
+
+  <section id="desk" class="desk wrap" aria-labelledby="desk-heading">
+    <div class="desk-grid">
+      <div class="panel case-panel">
+        <header class="panel-head">
+          <h2 id="desk-heading">The case</h2>
+          <p class="panel-note" id="case-demo-note"></p>
+        </header>
+
+        <div class="case-tabs" id="case-tabs" role="tablist" aria-label="Worked examples"></div>
+
+        <div class="case-body">
+          <p class="case-claim" id="case-claim"></p>
+          <p class="case-lesson" id="case-lesson"></p>
+
+          <h3>Premises the claim rests on</h3>
+          <ol class="premises" id="case-premises"></ol>
+
+          <h3>Sources cited</h3>
+          <div class="table-wrap">
+            <table class="sources">
+              <thead>
+                <tr>
+                  <th scope="col">Source</th>
+                  <th scope="col">Origin (root)</th>
+                  <th scope="col">Speaks to</th>
+                  <th scope="col">Family</th>
+                  <th scope="col" class="num kappa-col">&kappa;</th>
+                </tr>
+              </thead>
+              <tbody id="case-sources"></tbody>
+            </table>
+          </div>
+          <p class="fineprint" id="source-note"></p>
+
+          <fieldset class="risk">
+            <legend>What a wrong label would cost</legend>
+            <div class="risk-options" id="risk-options"></div>
+            <p class="risk-note" id="risk-note"></p>
+          </fieldset>
+
+          <div class="actions">
+            <button id="verify-button" class="primary" type="button">Verify this claim</button>
+            <button id="publish-button" class="ghost" type="button">Publish the verdict</button>
+            <button id="edit-button" class="ghost" type="button">Edit this case</button>
+            <button id="reset-button" class="ghost quiet" type="button">Reset the desk</button>
+          </div>
+          <p class="fineprint">
+            The label is computed in this page by <code>apparatus.js</code>, the same functions the
+            agents call as <code>website_*</code> actions. Nothing is sent anywhere to get it, and no
+            model is asked to decide it.
+          </p>
+        </div>
+
+        <div id="editor" class="editor" hidden></div>
+      </div>
+
+      <div class="panel verdict-panel" id="verdict-panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="agents" class="wrap agents" aria-labelledby="agents-heading">
+    <div class="agents-head">
+      <div>
+        <h2 id="agents-heading">The four agents</h2>
+        <p class="lede narrow">
+          Each agent owns one step and one action. The desk hands the case to them in order.
+          Run them here with no model involved: these are the same four actions the network
+          calls in the chat, run in this browser.
+        </p>
+      </div>
+      <button id="run-steps" class="primary" type="button">Run the four steps</button>
+    </div>
+    <ol class="agent-steps" id="agent-steps"></ol>
+  </section>
+
+  <section id="method" class="wrap method" aria-labelledby="method-heading">
+    <h2 id="method-heading">The apparatus</h2>
+    <p class="lede narrow">
+      Four rules, in order. They are the whole product: the interface, the agents and the
+      conformance checks all follow from them.
+    </p>
+    <ol class="rules">
+      <li>
+        <h3>Evidence is grouped into families</h3>
+        <p>A family is a set of sources that share an origin: the same root, meaning the record or
+        event the fact comes from, or a declared dependence on another source. Sources in one family
+        are one source. Independence is a structural property, not a count.</p>
+      </li>
+      <li>
+        <h3>A family weighs as much as its strongest source</h3>
+        <p>Not the sum of its members. Reprinting a report does not make it truer, and three
+        rewrites of one press release are still one press release.</p>
+      </li>
+      <li>
+        <h3>Premises combine across independent families</h3>
+        <p>&kappa;&dagger;(p) = 1 &minus; &prod;<sub>f</sub> (1 &minus; &kappa;(f)). Two families at 0.78
+        and 0.80 reach 0.96. The same two sources inside one family stay at 0.78, because the second
+        one is the first one again.</p>
+      </li>
+      <li>
+        <h3>The threshold decides, and refusal is an answer</h3>
+        <p>A claim is SUPPORTED only when every premise reaches &kappa;&dagger; &ge; &kappa;*, the
+        threshold the risk demands. Below it the desk answers INSUFFICIENT_DATA. That refusal is the
+        product: an agent that says so can be trusted with the next question, and one that guesses
+        cannot.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="ledger" class="wrap ledger" aria-labelledby="ledger-heading">
+    <div class="ledger-head">
+      <h2 id="ledger-heading">The ledger</h2>
+      <p class="lede narrow">
+        Every audit the desk completes is recorded here, in this browser. A claim that is already in
+        the ledger comes back KNOWN, with a pointer to the audit, instead of being re-derived.
+      </p>
+    </div>
+    <div id="ledger-list" class="ledger-list"></div>
+  </section>
+
+  <section id="assistant" class="wrap assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the desk</h2>
+    <p class="assistant-intro">
+      The same apparatus, run by an agent network in your browser. The desk agent reads the case,
+      hands it to four specialists, and reports the label with the steps it took. You can also ask
+      it why a premise failed, or to publish the verdict.
+    </p>
+    <p class="assistant-note">
+      The network runs on the model and key you choose in <strong>&#9881; AI model settings</strong>.
+      With no key it runs on a scripted model, so you can watch it work without entering anything:
+      that model calls each tool in turn and echoes the raw results instead of writing prose. Add
+      your own key to have the desk answer in words. Your key stays in this browser and is sent only
+      to the provider you choose: never in a URL, a manifest, a prompt or a tool argument.
+    </p>
+    <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still use the desk above.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-mark">Attest</p>
+      <p class="fineprint">
+        A conforming open agentic website: a public <code>agent-manifest.json</code>, a Neuro SAN
+        network in JSON, a runtime that executes it in this browser, this page as the interface, and
+        a settings panel for your own provider, model and key.
+      </p>
+    </div>
+    <div>
+      <p class="footer-head">What is not here</p>
+      <p class="fineprint">
+        No backend, no build step, no analytics, no account. The desk keeps its ledger in this
+        browser only. Every worked example is synthetic and labelled as such.
+      </p>
+    </div>
+    <div>
+      <p class="footer-head">Specification</p>
+      <p class="fineprint">
+        <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a><br>
+        MVP Profile 0.3, 18 November 2026
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="./app.js"></script>
+<script type="module" src="./site.js"></script>
+</body>
+</html>

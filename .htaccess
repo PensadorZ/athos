@@ -1,0 +1,19 @@
+# Apache alternative to _headers, for hosts that read .htaccess and ignore _headers.
+#
+# Same six public files, same Access-Control-Allow-Origin, plus the worker's policy.
+# Apache merges this into the folder it sits in. If the site is served under a subpath,
+# the <FilesMatch> names stay the same: Apache matches the file name, not the URL.
+#
+# On a host with no .htaccess (nginx without a matching location block, GitHub Pages,
+# python3 -m http.server), the headers have to be set in the host's own configuration or
+# they will not be sent at all. README.md, "Deploy it", has the table.
+
+<IfModule mod_headers.c>
+  <FilesMatch "^(agent-manifest\.json|attest_desk\.network\.json|links\.json|agent-mcp\.json|nsdeploy\.json|nsdeploy-agent\.json)$">
+    Header always set Access-Control-Allow-Origin "*"
+    Header always merge Vary "Origin"
+  </FilesMatch>
+  <Files "sandbox-worker.js">
+    Header always set Content-Security-Policy "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'"
+  </Files>
+</IfModule>

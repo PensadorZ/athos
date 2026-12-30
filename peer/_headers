@@ -1,0 +1,23 @@
+# Headers for this site's public agent files, read by Netlify and Cloudflare Pages (and by
+# ../serve_headers.mjs, the plain static server in the desk's folder, which sends only what
+# a _headers file asks for).
+#
+# This site is a caller, not a callee: nothing imports witness_desk. It still publishes its
+# manifest and network file with Access-Control-Allow-Origin, because the rule is the same
+# for every agent site (§3.3), and because a caller whose files another origin cannot read
+# is a site nobody can compose with.
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Vary: Origin
+
+/witness_desk.network.json
+  Access-Control-Allow-Origin: *
+  Vary: Origin
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Vary: Origin
+
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

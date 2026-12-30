@@ -1,0 +1,17 @@
+{
+  "brand": "Attest",
+  "note": "The action bridge's own manifest, not the site's. The site's manifest is ../agent-manifest.json and is the one a caller reads; this file only tells runtime/action-transport.js how to load the bridge inside bridge/action-bridge.html. It is never a site base, so it deliberately carries no router, no peer policy and no links.",
+  "networks": [
+    {
+      "name": "attest_desk"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./peer-actions.js",
+    "callerOrigins": [
+      "http://localhost:8094",
+      "http://127.0.0.1:8094"
+    ]
+  }
+}

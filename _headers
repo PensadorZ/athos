@@ -1,0 +1,44 @@
+# Headers for the public agent files, read by Netlify and Cloudflare Pages (and by
+# serve_headers.mjs in this folder, which is a plain static server that sends only what
+# this file asks for).
+#
+# Why it is a file and not the server: a static host never runs serve_site.mjs, so the
+# bundle has to carry its own headers. Without Access-Control-Allow-Origin on these six
+# paths, another agent site cannot read this one: the Stage 1 check fails M2 and N2 and
+# no caller can load attest_desk (§3.2, §3.3).
+#
+# Hosts that do not read _headers need another mechanism. README.md, "Deploy it", says
+# which ones, and what to use instead: .htaccess on Apache, vercel.json on Vercel,
+# a response-headers policy on CloudFront, and nothing at all on GitHub Pages or on
+# python3 -m http.server, where these headers cannot be set.
+#
+# If the site is served under a subpath, put that subpath in front of every path below.
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Vary: Origin
+
+/attest_desk.network.json
+  Access-Control-Allow-Origin: *
+  Vary: Origin
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Vary: Origin
+
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+  Vary: Origin
+
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+  Vary: Origin
+
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+  Vary: Origin
+
+# The coded-tool worker, when a network ever ships one. No CORS here: a worker is loaded
+# by this origin only, and the policy is what makes it safe to run untrusted code.
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

@@ -1,0 +1,51 @@
+/* Peer Witness - a minimal page. One stylesheet, no build step. */
+
+:root {
+  --paper: #f4f5f2;
+  --panel: #fffefb;
+  --ink: #16191c;
+  --ink-soft: #2b3038;
+  --muted: #5b6270;
+  --rule: #d8dcd6;
+  --slate: #2b4a78;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 64px; }
+code { font-family: var(--mono); font-size: 0.88em; }
+
+.head { border-bottom: 1px solid var(--rule); padding-bottom: 16px; margin-bottom: 24px; }
+.mark { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; margin: 0; }
+.tagline { margin: 4px 0 0; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.lede { max-width: 68ch; color: var(--ink-soft); }
+.note { max-width: 68ch; font-size: 0.86rem; color: var(--muted); }
+#witness-status { font-size: 0.84rem; color: var(--muted); margin: 18px 0 12px; }
+
+.panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 6px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 520px; }
+#agent-app .ns-chat { background: var(--panel); }
+
+/* The runtime reads these for its chat, settings and agent panels. */
+#agent-app {
+  --ns-font: var(--sans);
+  --ns-bg: #fffefb;
+  --ns-fg: #16191c;
+  --ns-primary: #2b4a78;
+  --ns-accent: #a1361d;
+  --ns-border: #d8dcd6;
+  --ns-panelbg: #fffefb;
+  --ns-msgbg: #eef0ec;
+  --ns-muted: #5b6270;
+}
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app button { margin: 0; }
+
+.foot { margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 0.84rem; color: var(--muted); }
+.foot a { color: var(--slate); }
+
+@media (max-width: 760px) { .panels { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,61 @@
+{
+  "brand": "Peer Witness",
+  "networks": [
+    {
+      "name": "witness_desk",
+      "front_man": "witness",
+      "hocon": "./witness_desk.network.json",
+      "description": "A second, minimal site that composes. It asks the Attest desk, published on another origin, what it makes of the case on its page, and reports the answer here. Attest's network is fetched and run in this browser; only Attest's published files and its read actions cross the origin.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "composition"
+      ],
+      "sample_queries": [
+        "Ask the Attest desk what it makes of the case on its page.",
+        "What label does the desk give, and on what arithmetic?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://mock",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8093",
+    "http://127.0.0.1:8093"
+  ],
+  "peer_policy": {
+    "mode": "list",
+    "deny_origins": [],
+    "note": "One partner origin, the Attest desk in the folder next door, served on 8093. The reference runtime reads partner origins from allowed_peers and asks the visitor before each contact. Add the published https origin here when the pair is deployed."
+  },
+  "theme": {
+    "primary": "#2b4a78"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "witness_desk",
+        "front_man": "witness",
+        "aliases": [
+          "witness_desk",
+          "witness"
+        ],
+        "url": "witness_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true
+  }
+}

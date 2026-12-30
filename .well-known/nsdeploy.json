@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "attest_desk",
+      "front_man": "case_desk",
+      "aliases": [
+        "attest_desk",
+        "case_desk"
+      ],
+      "url": "attest_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
